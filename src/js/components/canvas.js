@@ -1,17 +1,18 @@
 import "../../css/Canvas.css";
 import React, { Component } from "react";
 import { CanvasRenderer } from '@design-core/core/canvasRenderer.js';
+import { t } from '../i18n';
 
 const SNAP_OVERRIDES = [
-  { label: 'None',          type: 'none' },
-  { label: 'Endpoint',      type: 'end' },
-  { label: 'Midpoint',      type: 'mid' },
-  { label: 'Centre',        type: 'centre' },
-  { label: 'Quadrant',      type: 'quadrant' },
-  { label: 'Nearest',       type: 'nearest' },
-  { label: 'Tangent',       type: 'tangent' },
-  { label: 'Node',          type: 'node' },
-  { label: 'Perpendicular', type: 'perpendicular' },
+  { label: t('None'),          type: 'none' },
+  { label: t('Endpoint'),      type: 'end' },
+  { label: t('Midpoint'),      type: 'mid' },
+  { label: t('Centre'),        type: 'centre' },
+  { label: t('Quadrant'),      type: 'quadrant' },
+  { label: t('Nearest'),       type: 'nearest' },
+  { label: t('Tangent'),       type: 'tangent' },
+  { label: t('Node'),          type: 'node' },
+  { label: t('Perpendicular'), type: 'perpendicular' },
 ];
 
 export default class Canvas extends Component{
@@ -126,19 +127,19 @@ export default class Canvas extends Component{
     );
 
     const clipboardItems = [
-      { label: 'Cut', action: () => this.props.core.scene.inputManager.onCommand('Cutclip'), disabled: active || !hasSelection },
-      { label: 'Copy', action: () => this.props.core.scene.inputManager.onCommand('Copyclip'), disabled: active || !hasSelection },
-      { label: 'Copy with Base Point', action: () => this.props.core.scene.inputManager.onCommand('Copybase'), disabled: active || !hasSelection },
-      { label: 'Paste', action: () => this.props.core.scene.inputManager.onCommand('Pasteclip'), disabled: !validClipboard },
+      { label: t('Cut'), action: () => this.props.core.scene.inputManager.onCommand('Cutclip'), disabled: active || !hasSelection },
+      { label: t('Copy'), action: () => this.props.core.scene.inputManager.onCommand('Copyclip'), disabled: active || !hasSelection },
+      { label: t('Copy with Base Point'), action: () => this.props.core.scene.inputManager.onCommand('Copybase'), disabled: active || !hasSelection },
+      { label: t('Paste'), action: () => this.props.core.scene.inputManager.onCommand('Pasteclip'), disabled: !validClipboard },
     ];
     const clipboardEnabled = !active && (hasSelection || validClipboard);
 
     const mainItems = [
-      { label: 'Enter', action: () => this.props.core.commandLine.handleKeys('Enter') },
-      { label: 'Cancel', action: () => this.props.core.commandLine.handleKeys('Escape'), disabled: !active },
+      { label: t('Enter'), action: () => this.props.core.commandLine.handleKeys('Enter') },
+      { label: t('Cancel'), action: () => this.props.core.commandLine.handleKeys('Escape'), disabled: !active },
       null,
-      { label: 'Pan', action: () => this.props.core.scene.inputManager.onCommand('Pan'), disabled: active },
-      { label: 'Zoom Extents', action: () => this.props.core.canvas.zoomExtents(), disabled: active },
+      { label: t('Pan'), action: () => this.props.core.scene.inputManager.onCommand('Pan'), disabled: active },
+      { label: t('Zoom Extents'), action: () => this.props.core.canvas.zoomExtents(), disabled: active },
     ];
 
     let content;
@@ -187,12 +188,12 @@ export default class Canvas extends Component{
             className="canvas-context-item canvas-context-item--submenu"
             disabled={!clipboardEnabled}
             onClick={() => this.setState({ submenu: 'clipboard' })}
-          ><span>Clipboard</span><span>&gt;</span></button>
+          ><span>{t('Clipboard')}</span><span>&gt;</span></button>
           <button
             className="canvas-context-item canvas-context-item--submenu"
             disabled={!active}
             onClick={() => this.setState({ submenu: 'snap' })}
-          ><span>Snap Override</span><span>&gt;</span></button>
+          ><span>{t('Snap Override')}</span><span>&gt;</span></button>
         </>
       );
     }

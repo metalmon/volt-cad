@@ -2,6 +2,7 @@ import React, { Component } from "react";
 import DialogRow from "./dialogRow";
 import { SideKickContent } from "./sideKick";
 import { Property } from '@design-core/core/property.js';
+import { propertyLabel, t } from '../i18n';
 
 export default class PropertiesPanel extends Component {
   constructor(props) {
@@ -53,6 +54,17 @@ export default class PropertiesPanel extends Component {
   }
 
   formatDisplayName(name) {
+    /*
+     * Имя свойства переводится ПО КЛЮЧУ ядра, до косметики.
+     *
+     * Иначе перевод зависел бы от того, как ядро расставляет заглавные:
+     * «startPoint» здесь превращается в «Start Point», и любая правка этой
+     * косметики в новой версии ядра молча оставила бы свойство английским.
+     * Нет в словаре — остаётся прежнее поведение, и пропуск сразу виден.
+     */
+    const translated = propertyLabel(name);
+    if (translated) return translated;
+
     let formatted = name.charAt(0).toUpperCase() + name.slice(1);
     formatted = formatted.split(/(?=[A-Z])/).join(' ');
     return formatted;
@@ -170,7 +182,7 @@ export default class PropertiesPanel extends Component {
     if (!types.length) {
       return (
         <div className="panel-empty">
-          <p>No items selected</p>
+          <p>{t('No items selected')}</p>
         </div>
       );
     }
@@ -181,7 +193,7 @@ export default class PropertiesPanel extends Component {
       <SideKickContent>
         {types.length > 1 && (
           <div className="panel-filter">
-            <span className="panel-filter-label">Filter</span>
+            <span className="panel-filter-label">{t('Filter')}</span>
             <select
               className="dialogrow-input dialogrow-input--select dialogrow-input--fill"
               onChange={(e) => { this.setState({ selectedType: e.target.value }); e.target.blur(); }}

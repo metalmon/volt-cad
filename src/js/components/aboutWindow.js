@@ -1,5 +1,6 @@
 import "../../css/AboutWindow.css";
 import React, { Component } from "react";
+import { t } from '../i18n';
 
 export default class AboutWindow extends Component {
   constructor(props) {
@@ -24,11 +25,11 @@ export default class AboutWindow extends Component {
       <div className="dialogbackground" onClick={this.close.bind(this)}>
         <div className="about-window" onClick={(e) => e.stopPropagation()}>
           <img
-            alt="Design"
+            alt={t('Design')}
             className="about-window-icon"
             src={`${process.env.PUBLIC_URL}/icons/design.svg`}
           />
-          <h2 className="about-window-title">Design</h2>
+          <h2 className="about-window-title">{t('Design')}</h2>
           <p className="about-window-description">2D CAD for the web</p>
           {process.env.REACT_APP_GIT_COMMIT && (
             <p className="about-window-version">Version: {process.env.REACT_APP_GIT_COMMIT}</p>
@@ -36,7 +37,7 @@ export default class AboutWindow extends Component {
           {process.env.REACT_APP_CORE_VERSION && (
             <p className="about-window-version">Core: {process.env.REACT_APP_CORE_VERSION}</p>
           )}
-          <p className="about-window-author">By <strong>Daniel Wood</strong></p>
+          <p className="about-window-author">{t('By')} <strong>Daniel Wood</strong></p>
           <div className="about-window-links">
             <a
               className="about-window-link"
@@ -44,10 +45,10 @@ export default class AboutWindow extends Component {
               rel="noopener noreferrer"
               target="_blank"
             >
-              Report an Issue
+              {t('Report an Issue')}
             </a>
           </div>
-          <button className="about-window-close" onClick={this.close.bind(this)}>Close</button>
+          <button className="about-window-close" onClick={this.close.bind(this)}>{t('Close')}</button>
         </div>
       </div>
     );

@@ -2,6 +2,7 @@ import React, { Component } from "react";
 import DialogRow from "./dialogRow";
 import Switch from "./switch";
 import { SideKickContent } from "./sideKick";
+import { t } from '../i18n';
 
 export default class LineStylePanel extends Component {
   getManager() {
@@ -21,7 +22,7 @@ export default class LineStylePanel extends Component {
     return (
       <SideKickContent>
         <div className="sidekick-content-list">
-          <div className="settings-group-header">Select line styles</div>
+          <div className="settings-group-header">{t('Select line styles')}</div>
           <div className="sidekick-row-group">
             {manager.getOptionalStyles().map(style => {
               const loaded = manager.itemExists(style.name);

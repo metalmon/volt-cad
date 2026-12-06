@@ -1,45 +1,46 @@
 import "../../css/ShortcutsWindow.css";
 import React, { Component } from "react";
 import DialogWindow from "./dialogWindow";
+import { t } from '../i18n';
 
 const SECTIONS = [
   {
-    title: "Documents",
+    title: t('Documents'),
     items: [
       //{ title: "New Design",          keys: [["Ctrl", "N"]] },
-      { title: "Open",                keys: [["Ctrl", "O"]] },
-      { title: "Save",                keys: [["Ctrl", "S"]] },
-      { title: "Save As",             keys: [["Ctrl", "Shift", "S"]] },
-      { title: "Undo",                keys: [["Ctrl", "Z"]] },
-      { title: "Redo",                keys: [["Ctrl", "Y"]] },
+      { title: t('Open'),                keys: [["Ctrl", "O"]] },
+      { title: t('Save'),                keys: [["Ctrl", "S"]] },
+      { title: t('Save As'),             keys: [["Ctrl", "Shift", "S"]] },
+      { title: t('Undo'),                keys: [["Ctrl", "Z"]] },
+      { title: t('Redo'),                keys: [["Ctrl", "Y"]] },
     ],
   },
   {
-    title: "General",
+    title: t('General'),
     items: [
-      { title: "Show Layers",         keys: [["Ctrl", "L"]] },
-      { title: "Show Properties",     keys: [["Ctrl", "1"]] },
-      { title: "Show Shortcuts",      keys: [["Ctrl", "?"]] },
-      { title: "Show Help",           keys: [["F1"]] },
+      { title: t('Show Layers'),         keys: [["Ctrl", "L"]] },
+      { title: t('Show Properties'),     keys: [["Ctrl", "1"]] },
+      { title: t('Show Shortcuts'),      keys: [["Ctrl", "?"]] },
+      { title: t('Show Help'),           keys: [["F1"]] },
     ],
   },
   {
-    title: "Canvas",
+    title: t('Canvas'),
     items: [
-      { title: "Toggle Grid",         keys: [["Ctrl", "G"]] },
-      { title: "Toggle Ortho Mode",   keys: [["F8"]] },
-      { title: "Toggle Snap Mode",    keys: [["F9"]] },
-      { title: "Toggle Polar Mode",   keys: [["F10"]] },
+      { title: t('Toggle Grid'),         keys: [["Ctrl", "G"]] },
+      { title: t('Toggle Ortho Mode'),   keys: [["F8"]] },
+      { title: t('Toggle Snap Mode'),    keys: [["F9"]] },
+      { title: t('Toggle Polar Mode'),   keys: [["F10"]] },
     ],
   },
   {
-    title: "Clipboard",
+    title: t('Clipboard'),
     items: [
-      { title: "Select All",          keys: [["Ctrl", "A"]] },
-      { title: "Copy",                keys: [["Ctrl", "C"]] },
-      { title: "Cut",                 keys: [["Ctrl", "X"]] },
-      { title: "Copy with Base Point",keys: [["Ctrl", "Shift", "C"]] },
-      { title: "Paste",               keys: [["Ctrl", "V"]] },
+      { title: t('Select All'),          keys: [["Ctrl", "A"]] },
+      { title: t('Copy'),                keys: [["Ctrl", "C"]] },
+      { title: t('Cut'),                 keys: [["Ctrl", "X"]] },
+      { title: t('Copy with Base Point'),keys: [["Ctrl", "Shift", "C"]] },
+      { title: t('Paste'),               keys: [["Ctrl", "V"]] },
     ],
   },
   {
@@ -50,7 +51,7 @@ const SECTIONS = [
       { title: "Block",               keys: [["B"]] },
       { title: "Circle",              keys: [["C"]] },
       { title: "Dimension",           keys: [["DIM"]] },
-      { title: "Text",                keys: [["DT"]] },
+      { title: t('Text'),                keys: [["DT"]] },
       { title: "Hatch",               keys: [["H"]] },
       { title: "Line",                keys: [["L"]] },
       { title: "Polyline",            keys: [["PL"]] },
@@ -62,7 +63,7 @@ const SECTIONS = [
     command: true,
     items: [
       { title: "Chamfer",             keys: [["CHA"]] },
-      { title: "Copy",                keys: [["CO"]] },
+      { title: t('Copy'),                keys: [["CO"]] },
       { title: "Distance",            keys: [["DI"]] },
       { title: "Erase",               keys: [["E"], ["Del"]] },
       { title: "Extend",              keys: [["EX"]] },
@@ -72,10 +73,10 @@ const SECTIONS = [
       { title: "MatchProp",           keys: [["MA"]] },
       { title: "Mirror",              keys: [["MI"]] },
       { title: "Offset",              keys: [["O"]] },
-      { title: "Pan",                 keys: [["P"]] },
+      { title: t('Pan'),                 keys: [["P"]] },
       { title: "Purge",               keys: [["PU"]] },
       { title: "Rotate",              keys: [["RO"]] },
-      { title: "Scale",               keys: [["SC"]] },
+      { title: t('Scale'),               keys: [["SC"]] },
       { title: "Trim",                keys: [["TR"]] },
       { title: "Explode",             keys: [["X"]] },
       { title: "Zoom",                keys: [["Z"]] },
@@ -135,7 +136,7 @@ export default class ShortcutsWindow extends Component {
 
   render() {
     return (
-      <DialogWindow className="dialogwindow--wide" ref={this.dialogRef} title="Keyboard Shortcuts">
+      <DialogWindow className="dialogwindow--wide" ref={this.dialogRef} title={t('Keyboard Shortcuts')}>
         <div className="shortcuts-window-grid">
           {SECTIONS.map((section, i) => (
             <ShortcutsSection key={i} section={section} />

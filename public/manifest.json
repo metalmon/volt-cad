@@ -1,6 +1,6 @@
 {
-  "short_name": "Design Web",
-  "name": "2D CAD application for the web",
+  "short_name": "Чертёж",
+  "name": "Чертёж — плоский САПР в браузере",
   "icons": [
     {
       "src": "favicon.ico",

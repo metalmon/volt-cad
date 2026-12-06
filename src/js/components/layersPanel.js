@@ -3,6 +3,7 @@ import ConfirmationDialog from "./confirmationDialog";
 import DialogRow from "./dialogRow";
 import Switch from "./switch";
 import { SideKickContent, SideKickEdit } from "./sideKick";
+import { t } from '../i18n';
 
 export default class LayersPanel extends Component {
   constructor(props) {
@@ -130,27 +131,27 @@ export default class LayersPanel extends Component {
     const lineTypes = this.getLineTypes();
     return (
       <SideKickEdit
-        title="Layer Properties"
+        title={t('Layer Properties')}
         toolbar={
           <>
-            <button className="panel-add-btn" onClick={this.onNewLayer.bind(this)} title="New Layer">+</button>
+            <button className="panel-add-btn" onClick={this.onNewLayer.bind(this)} title={t('New Layer')}>+</button>
             <button
               className="panel-delete-btn"
               disabled={!selectedLayer || isIndelible}
               onClick={() => this.onConfirmDelete(selectedLayer)}
-              title="Delete Selected Layer"
+              title={t('Delete Selected Layer')}
             >−</button>
             <button
               className="panel-setcurrent-btn"
               disabled={!selectedLayer || selectedLayer.name === currentLayer}
               onClick={() => this.onSetCurrentLayer(selectedLayer)}
-              title="Set as Current Layer"
+              title={t('Set as Current Layer')}
             >✓</button>
           </>
         }
       >
         <DialogRow
-          label="Name"
+          label={t('Name')}
           suffix={
             <input
               className="dialogrow-input dialogrow-input--text"
@@ -164,22 +165,22 @@ export default class LayersPanel extends Component {
           variant="form"
         />
         <DialogRow
-          label="Visible"
+          label={t('Visible')}
           suffix={<Switch checked={!!selectedLayer?.on} onChange={e => this.setLayerValue('on', e.target.checked)} />}
           variant="form"
         />
         <DialogRow
-          label="Frozen"
+          label={t('Frozen')}
           suffix={<Switch checked={!!selectedLayer?.frozen} onChange={e => this.setLayerValue('frozen', e.target.checked)} />}
           variant="form"
         />
         <DialogRow
-          label="Locked"
+          label={t('Locked')}
           suffix={<Switch checked={!!selectedLayer?.locked} onChange={e => this.setLayerValue('locked', e.target.checked)} />}
           variant="form"
         />
         <DialogRow
-          label="Line Type"
+          label={t('Line Type')}
           suffix={
             <select
               className="dialogrow-input dialogrow-input--select"
@@ -192,12 +193,12 @@ export default class LayersPanel extends Component {
           variant="form"
         />
         <DialogRow
-          label="Line Weight"
+          label={t('Line Weight')}
           suffix={<span className="dialogrow-value-readonly">{String(selectedLayer?.lineWeight)}</span>}
           variant="form"
         />
         <DialogRow
-          label="Plotting"
+          label={t('Plotting')}
           suffix={<Switch checked={!!selectedLayer?.plotting} onChange={e => this.setLayerValue('plotting', e.target.checked)} />}
           variant="form"
         />
@@ -226,7 +227,7 @@ export default class LayersPanel extends Component {
                     className="dialogrow-colour-input"
                     onChange={e => this.onColourChange(layer, e)}
                     onClick={e => e.stopPropagation()}
-                    title="Change colour"
+                    title={t('Change colour')}
                     type="color"
                     value={this.colourToHex(layer.colour)}
                   />
@@ -244,7 +245,7 @@ export default class LayersPanel extends Component {
           onCancel={this.onCancelDelete.bind(this)}
           onConfirm={this.onDeleteLayer.bind(this)}
           ref={this.confirmDialogRef}
-          title="Delete Layer"
+          title={t('Delete Layer')}
         />
       </div>
     );

@@ -1,5 +1,6 @@
 import "../../css/DialogHeader.css";
 import React, { Component } from "react";
+import { t } from '../i18n';
 
 export default class DialogHeader extends Component {
   constructor(props) {
@@ -16,7 +17,7 @@ export default class DialogHeader extends Component {
         <button
           className="dialogaddbutton"
           onClick={this.props.onBack}
-          title="Back"
+          title={t('Back')}
           type="button"
         >&#8592;</button>
       )}
@@ -24,7 +25,7 @@ export default class DialogHeader extends Component {
         <button
           className="dialogaddbutton"
           onClick={this.props.onAdd}
-          title="New"
+          title={t('New')}
           type="button"
         >+</button>
       )}

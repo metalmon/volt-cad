@@ -1,5 +1,6 @@
 import "../../css/Commandline.css";
 import React, { Component } from "react";
+import { translateCommandNames } from "../i18n";
 
 export default class Commandline extends Component{
   constructor(props){
@@ -21,7 +22,13 @@ export default class Commandline extends Component{
 
   // callback passed to the core.commandline class to update this cmd_line value
   commandLineUpdateCallback(commandLineValue) {
-    this.commandLineRef.current.value = commandLineValue;
+    /*
+     * Имя активной команды ядро складывает в строку САМО: «Line- Укажите
+     * начальную точку:». Внутри это идентификатор и меняться не должен, а на
+     * экране английскому слову не место — поэтому подменяем здесь, на границе
+     * показа.
+     */
+    this.commandLineRef.current.value = translateCommandNames(commandLineValue);
   }
 
   render(){

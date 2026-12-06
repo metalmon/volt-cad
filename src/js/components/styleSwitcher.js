@@ -1,10 +1,11 @@
 import "../../css/StyleSwitcher.css";
 import React from "react";
+import { t } from '../i18n';
 
 const OPTIONS = [
-  { value: 'system', label: 'Follow System' },
-  { value: 'light', label: 'Light' },
-  { value: 'dark', label: 'Dark' },
+  { value: 'system', label: t('Follow System') },
+  { value: 'light', label: t('Light') },
+  { value: 'dark', label: t('Dark') },
 ];
 
 export default function StyleSwitcher({ style, onChange }) {

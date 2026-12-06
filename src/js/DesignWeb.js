@@ -2,6 +2,7 @@ import '../css/DesignWeb.css';
 import React, { Component } from 'react';
 // import core from npm package
 import {Core} from '@design-core/core';
+import { addRussianCommandAliases, applyRussianToCommandLine, t, translateCommandNames } from './i18n';
 
 // package and test core locally via npm link:
 // npm run link-core   — links local Design-Core into this project
@@ -107,6 +108,10 @@ export default class DesignWeb extends Component{
 
   createCore() {
     const core = new Core();
+    // Русские имена команд для набора: «ОТРЕЗОК» наравне с «LINE». Только
+    // после создания ядра — список команд собирается в его конструкторе.
+    addRussianCommandAliases(core);
+    applyRussianToCommandLine(core);
     core.propertyManager.setPropertyCallbackFunction(this.handlePropertyChange.bind(this));
     core.setExternalNotifyCallbackFunction(this.showToast.bind(this));
     core.scene.stateManager.setStateCallbackFunction(() => {
@@ -128,6 +133,9 @@ export default class DesignWeb extends Component{
   }
 
   showToast(message) {
+    // Сообщения ядра тоже называют команды внутренними именами: «Возможно, вы
+    // имели в виду Line (L)». Переводим их на границе показа, как и в строке.
+    message = translateCommandNames(message);
     const id = Date.now();
     this.setState((prev) => ({ toasts: [...prev.toasts, { id, message }] }));
   }
@@ -308,35 +316,35 @@ export default class DesignWeb extends Component{
       <SaveDialog onSave={this.downloadDxf.bind(this)} ref={this.saveDialogRef} />
       <PlotDialog core={this.core} ref={this.plotDialogRef} />
       <ConfirmationDialog
-        confirmLabel="Continue"
-        message="Unsaved changes will be permanently lost."
+        confirmLabel={t('Continue')}
+        message={t('Unsaved changes will be permanently lost.')}
         onConfirm={() => this.confirmAction?.()}
         ref={this.confirmOpenRef}
-        title="Unsaved Changes"
+        title={t('Unsaved Changes')}
       />
       <SideKick
         onOpenChange={this.onSideKickOpenChange.bind(this)}
         ref={this.sideKickRef}
         tabs={[
-          { id: 'properties', label: 'Properties', content: <PropertiesPanel core={this.core} ref={(el) => { this.propertiesPanelContent = el; }} /> },
-          { id: 'layers', label: 'Layers', content: <LayersPanel core={this.core} revision={this.state.docRevision} /> },
-          { id: 'styles', label: 'Text Styles', content: <TextStylePanel core={this.core} revision={this.state.docRevision} /> },
-          { id: 'dimstyles', label: 'Dim Styles', content: <DimStylePanel core={this.core} revision={this.state.docRevision} /> },
-          { id: 'linestyles', label: 'Line Styles', content: <LineStylePanel core={this.core} /> },
-          { id: 'settings', label: 'Settings', content: <SettingsPanel core={this.core} /> },
+          { id: 'properties', label: t('Properties'), content: <PropertiesPanel core={this.core} ref={(el) => { this.propertiesPanelContent = el; }} /> },
+          { id: 'layers', label: t('Layers'), content: <LayersPanel core={this.core} revision={this.state.docRevision} /> },
+          { id: 'styles', label: t('Text Styles'), content: <TextStylePanel core={this.core} revision={this.state.docRevision} /> },
+          { id: 'dimstyles', label: t('Dim Styles'), content: <DimStylePanel core={this.core} revision={this.state.docRevision} /> },
+          { id: 'linestyles', label: t('Line Styles'), content: <LineStylePanel core={this.core} /> },
+          { id: 'settings', label: t('Settings'), content: <SettingsPanel core={this.core} /> },
         ]}
       />
       <Popover ref={this.popoverRef} >
         <StyleSwitcher onChange={this.setStyle.bind(this)} style={this.state.style} />
         <div className="popover-separator" />
-        <PopoverMenuItem action={this.handleNewFile.bind(this)} title="New" />
-        <PopoverMenuItem action={this.handleOpenFile.bind(this)} title="Open" />
-        <PopoverMenuItem action={this.handleSaveFile.bind(this)} title="Save" />
-        <PopoverMenuItem action={this.handleSaveAsFile.bind(this)} title="Save As" />
-        <PopoverMenuItem action={this.handleExportFile.bind(this)} title="Plot" />
-        <PopoverMenuItem action={this.handleOpenHelp.bind(this)} title="Help" />
-        <PopoverMenuItem action={this.showShortcutsWindow.bind(this)} title="Shortcuts" />
-        <PopoverMenuItem action={this.showAboutWindow.bind(this)} title="About" />
+        <PopoverMenuItem action={this.handleNewFile.bind(this)} title={t('New')} />
+        <PopoverMenuItem action={this.handleOpenFile.bind(this)} title={t('Open')} />
+        <PopoverMenuItem action={this.handleSaveFile.bind(this)} title={t('Save')} />
+        <PopoverMenuItem action={this.handleSaveAsFile.bind(this)} title={t('Save As')} />
+        <PopoverMenuItem action={this.handleExportFile.bind(this)} title={t('Plot')} />
+        <PopoverMenuItem action={this.handleOpenHelp.bind(this)} title={t('Help')} />
+        <PopoverMenuItem action={this.showShortcutsWindow.bind(this)} title={t('Shortcuts')} />
+        <PopoverMenuItem action={this.showAboutWindow.bind(this)} title={t('About')} />
       </Popover>
 
       <Headerbar core={this.core} isModified={this.state.isModified} popover={this.popoverRef} />

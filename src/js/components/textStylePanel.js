@@ -3,6 +3,7 @@ import ConfirmationDialog from "./confirmationDialog";
 import DialogRow from "./dialogRow";
 import Switch from "./switch";
 import { SideKickContent, SideKickEdit } from "./sideKick";
+import { t } from '../i18n';
 
 export default class TextStylePanel extends Component {
   constructor(props) {
@@ -142,27 +143,27 @@ export default class TextStylePanel extends Component {
 
     return (
       <SideKickEdit
-        title="Text Style Properties"
+        title={t('Text Style Properties')}
         toolbar={
           <>
-            <button className="panel-add-btn" onClick={this.onNewStyle.bind(this)} title="New Text Style">+</button>
+            <button className="panel-add-btn" onClick={this.onNewStyle.bind(this)} title={t('New Text Style')}>+</button>
             <button
               className="panel-delete-btn"
               disabled={!selectedStyle || isIndelible}
               onClick={() => this.onConfirmDelete(selectedStyle)}
-              title="Delete Selected Text Style"
+              title={t('Delete Selected Text Style')}
             >−</button>
             <button
               className="panel-setcurrent-btn"
               disabled={!selectedStyle || selectedStyle.name === currentStyle}
               onClick={() => this.onSetCurrentStyle(selectedStyle)}
-              title="Set as Current Text Style"
+              title={t('Set as Current Text Style')}
             >✓</button>
           </>
         }
       >
         <DialogRow
-          label="Name"
+          label={t('Name')}
           suffix={
             <input
               className="dialogrow-input dialogrow-input--text"
@@ -176,7 +177,7 @@ export default class TextStylePanel extends Component {
           variant="form"
         />
         <DialogRow
-          label="Font"
+          label={t('Font')}
           suffix={
             <>
               <input
@@ -208,7 +209,7 @@ export default class TextStylePanel extends Component {
           variant="form"
         />
         <DialogRow
-          label="Text Height"
+          label={t('Text Height')}
           suffix={
             <input
               className="dialogrow-input dialogrow-input--number"
@@ -224,12 +225,12 @@ export default class TextStylePanel extends Component {
           variant="form"
         />
         <DialogRow
-          label="Upside Down"
+          label={t('Upside Down')}
           suffix={<Switch checked={!!selectedStyle?.upsideDown} onChange={e => this.setStyleValue('upsideDown', e.target.checked)} />}
           variant="form"
         />
         <DialogRow
-          label="Backwards"
+          label={t('Backwards')}
           suffix={<Switch checked={!!selectedStyle?.backwards} onChange={e => this.setStyleValue('backwards', e.target.checked)} />}
           variant="form"
         />
@@ -266,7 +267,7 @@ export default class TextStylePanel extends Component {
           onCancel={this.onCancelDelete.bind(this)}
           onConfirm={this.onDeleteStyle.bind(this)}
           ref={this.confirmDialogRef}
-          title="Delete Text Style"
+          title={t('Delete Text Style')}
         />
       </div>
     );

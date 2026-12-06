@@ -3,90 +3,91 @@ import ConfirmationDialog from "./confirmationDialog";
 import DialogRow from "./dialogRow";
 import Switch from "./switch";
 import { SideKickContent, SideKickEdit } from "./sideKick";
+import { t } from '../i18n';
 
 const TEXT_POSITION_OPTIONS = [
-  { value: 0, label: 'Centred' },
-  { value: 1, label: 'Above' },
-  { value: 2, label: 'Outside' },
-  { value: 3, label: 'JIS' },
-  { value: 4, label: 'Below' },
+  { value: 0, label: t('Centred') },
+  { value: 1, label: t('Above') },
+  { value: 2, label: t('Outside') },
+  { value: 3, label: t('JIS') },
+  { value: 4, label: t('Below') },
 ];
 
 const TEXT_ALIGNMENT_OPTIONS = [
-  { value: 0, label: 'Aligned' },
-  { value: 1, label: 'Horizontal' },
+  { value: 0, label: t('Aligned') },
+  { value: 1, label: t('Horizontal') },
 ];
 
 const TEXT_JUSTIFY_OPTIONS = [
-  { value: 0, label: 'Centred' },
-  { value: 1, label: 'At first extension' },
-  { value: 2, label: 'At second extension' },
-  { value: 3, label: 'Over first extension' },
-  { value: 4, label: 'Over second extension' },
+  { value: 0, label: t('Centred') },
+  { value: 1, label: t('At first extension') },
+  { value: 2, label: t('At second extension') },
+  { value: 3, label: t('Over first extension') },
+  { value: 4, label: t('Over second extension') },
 ];
 
 const LINEAR_UNIT_OPTIONS = [
-  { value: 1, label: 'Scientific' },
-  { value: 2, label: 'Decimal' },
-  { value: 3, label: 'Engineering' },
-  { value: 4, label: 'Architectural' },
-  { value: 5, label: 'Fractional' },
-  { value: 6, label: 'Windows Desktop' },
+  { value: 1, label: t('Scientific') },
+  { value: 2, label: t('Decimal') },
+  { value: 3, label: t('Engineering') },
+  { value: 4, label: t('Architectural') },
+  { value: 5, label: t('Fractional') },
+  { value: 6, label: t('Windows Desktop') },
 ];
 
 const ANGULAR_UNIT_OPTIONS = [
-  { value: 0, label: 'Decimal Degrees' },
-  { value: 1, label: 'Degrees/Minutes/Seconds' },
-  { value: 2, label: 'Gradians' },
-  { value: 3, label: 'Radians' },
+  { value: 0, label: t('Decimal Degrees') },
+  { value: 1, label: t('Degrees/Minutes/Seconds') },
+  { value: 2, label: t('Gradians') },
+  { value: 3, label: t('Radians') },
   { value: 4, label: "Surveyor's Units" },
 ];
 
 const SEPARATOR_OPTIONS = [
-  { value: '.', label: 'Period' },
-  { value: ',', label: 'Comma' },
+  { value: '.', label: t('Period') },
+  { value: ',', label: t('Comma') },
 ];
 
 const GROUPS = [
   {
-    title: 'Lines',
+    title: t('Lines'),
     fields: [
-      { key: 'DIMSCALE', label: 'Scale', type: 'number' },
-      { key: 'DIMDLI', label: 'Baseline Spacing', type: 'number' },
-      { key: 'DIMEXO', label: 'Extension Offset', type: 'number' },
-      { key: 'DIMEXE', label: 'Extension Beyond', type: 'number' },
-      { key: 'DIMSE1', label: 'Suppress Ext 1', type: 'bool' },
-      { key: 'DIMSE2', label: 'Suppress Ext 2', type: 'bool' },
+      { key: 'DIMSCALE', label: t('Scale'), type: 'number' },
+      { key: 'DIMDLI', label: t('Baseline Spacing'), type: 'number' },
+      { key: 'DIMEXO', label: t('Extension Offset'), type: 'number' },
+      { key: 'DIMEXE', label: t('Extension Beyond'), type: 'number' },
+      { key: 'DIMSE1', label: t('Suppress Ext 1'), type: 'bool' },
+      { key: 'DIMSE2', label: t('Suppress Ext 2'), type: 'bool' },
     ],
   },
   {
-    title: 'Arrows',
+    title: t('Arrows'),
     fields: [
-      { key: 'DIMASZ', label: 'Arrow Size', type: 'number' },
-      { key: 'DIMCEN', label: 'Centre Mark', type: 'number' },
-      { key: 'DIMTOFL', label: 'Force Line Inside', type: 'bool' },
+      { key: 'DIMASZ', label: t('Arrow Size'), type: 'number' },
+      { key: 'DIMCEN', label: t('Centre Mark'), type: 'number' },
+      { key: 'DIMTOFL', label: t('Force Line Inside'), type: 'bool' },
     ],
   },
   {
-    title: 'Text',
+    title: t('Text'),
     fields: [
-      { key: 'DIMTXSTY', label: 'Text Style', type: 'textstyle' },
-      { key: 'DIMTXT', label: 'Text Height', type: 'number' },
-      { key: 'DIMGAP', label: 'Text Gap', type: 'number' },
-      { key: 'DIMTAD', label: 'Vertical Position', type: 'select', options: TEXT_POSITION_OPTIONS },
-      { key: 'DIMJUST', label: 'Horizontal Position', type: 'select', options: TEXT_JUSTIFY_OPTIONS },
-      { key: 'DIMTIH', label: 'Text Inside', type: 'select', options: TEXT_ALIGNMENT_OPTIONS },
-      { key: 'DIMTOH', label: 'Text Outside', type: 'select', options: TEXT_ALIGNMENT_OPTIONS },
+      { key: 'DIMTXSTY', label: t('Text Style'), type: 'textstyle' },
+      { key: 'DIMTXT', label: t('Text Height'), type: 'number' },
+      { key: 'DIMGAP', label: t('Text Gap'), type: 'number' },
+      { key: 'DIMTAD', label: t('Vertical Position'), type: 'select', options: TEXT_POSITION_OPTIONS },
+      { key: 'DIMJUST', label: t('Horizontal Position'), type: 'select', options: TEXT_JUSTIFY_OPTIONS },
+      { key: 'DIMTIH', label: t('Text Inside'), type: 'select', options: TEXT_ALIGNMENT_OPTIONS },
+      { key: 'DIMTOH', label: t('Text Outside'), type: 'select', options: TEXT_ALIGNMENT_OPTIONS },
     ],
   },
   {
-    title: 'Units',
+    title: t('Units'),
     fields: [
-      { key: 'DIMLUNIT', label: 'Linear Units', type: 'select', options: LINEAR_UNIT_OPTIONS },
-      { key: 'DIMDEC', label: 'Linear Precision', type: 'number', integer: true },
-      { key: 'DIMAUNIT', label: 'Angular Units', type: 'select', options: ANGULAR_UNIT_OPTIONS },
-      { key: 'DIMADEC', label: 'Angular Precision', type: 'number', integer: true },
-      { key: 'DIMDSEP', label: 'Decimal Separator', type: 'select', options: SEPARATOR_OPTIONS },
+      { key: 'DIMLUNIT', label: t('Linear Units'), type: 'select', options: LINEAR_UNIT_OPTIONS },
+      { key: 'DIMDEC', label: t('Linear Precision'), type: 'number', integer: true },
+      { key: 'DIMAUNIT', label: t('Angular Units'), type: 'select', options: ANGULAR_UNIT_OPTIONS },
+      { key: 'DIMADEC', label: t('Angular Precision'), type: 'number', integer: true },
+      { key: 'DIMDSEP', label: t('Decimal Separator'), type: 'select', options: SEPARATOR_OPTIONS },
     ],
   },
 ];
@@ -285,28 +286,28 @@ export default class DimStylePanel extends Component {
 
     return (
       <SideKickEdit
-        title="Dimension Style Properties"
+        title={t('Dimension Style Properties')}
         toolbar={
           <>
-            <button className="panel-add-btn" onClick={this.onNewStyle.bind(this)} title="New Dimension Style">+</button>
+            <button className="panel-add-btn" onClick={this.onNewStyle.bind(this)} title={t('New Dimension Style')}>+</button>
             <button
               className="panel-delete-btn"
               disabled={!selectedStyle || isIndelible}
               onClick={() => this.onConfirmDelete(selectedStyle)}
-              title="Delete Selected Dimension Style"
+              title={t('Delete Selected Dimension Style')}
             >−</button>
             <button
               className="panel-setcurrent-btn"
               disabled={!selectedStyle || selectedStyle.name === currentStyle}
               onClick={() => this.onSetCurrentStyle(selectedStyle)}
-              title="Set as Current Dimension Style"
+              title={t('Set as Current Dimension Style')}
             >✓</button>
           </>
         }
       >
         <div className="sidekick-row-group">
           <DialogRow
-            label="Name"
+            label={t('Name')}
             suffix={
               <input
                 className="dialogrow-input dialogrow-input--text"
@@ -361,7 +362,7 @@ export default class DimStylePanel extends Component {
           onCancel={this.onCancelDelete.bind(this)}
           onConfirm={this.onDeleteStyle.bind(this)}
           ref={this.confirmDialogRef}
-          title="Delete Dimension Style"
+          title={t('Delete Dimension Style')}
         />
       </div>
     );

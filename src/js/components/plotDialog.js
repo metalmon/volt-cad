@@ -11,6 +11,7 @@ import { PlotOptions } from "@design-core/core/plotOptions.js";
 import { RendererBase } from "@design-core/core/rendererBase.js";
 import { SvgRenderer } from "@design-core/core/svgRenderer.js";
 import { PdfRenderer } from "@design-core/core/pdfRenderer.js";
+import { t } from '../i18n';
 
 const PAGE_SIZE_NAMES = Object.keys(Constants.PageSizes);
 
@@ -23,7 +24,7 @@ const MM_TO_POINTS = 72 / 25.4;
 
 // value = null means "Fit to page"
 const SCALE_OPTIONS = [
-  { label: 'Fit', value: null },
+  { label: t('Fit'), value: null },
   { label: '1:1', value: MM_TO_POINTS },
   { label: '1:2', value: MM_TO_POINTS * 0.5 },
   { label: '1:5', value: MM_TO_POINTS * 0.2 },
@@ -33,14 +34,14 @@ const SCALE_OPTIONS = [
 ];
 
 const STYLE_OPTIONS = [
-  { label: 'None', value: RendererBase.Styles.NONE },
-  { label: 'Monochrome', value: RendererBase.Styles.MONOCHROME },
-  { label: 'Greyscale', value: RendererBase.Styles.GREYSCALE },
+  { label: t('None'), value: RendererBase.Styles.NONE },
+  { label: t('Monochrome'), value: RendererBase.Styles.MONOCHROME },
+  { label: t('Greyscale'), value: RendererBase.Styles.GREYSCALE },
 ];
 
 const FILE_TYPE_OPTIONS = [
-  { label: 'PDF', value: 'pdf' },
-  { label: 'SVG', value: 'svg' },
+  { label: t('PDF'), value: 'pdf' },
+  { label: t('SVG'), value: 'svg' },
 ];
 
 export default class PlotDialog extends Component {
@@ -172,11 +173,11 @@ export default class PlotDialog extends Component {
     const { pageSizeIndex, orientationIndex, plotAreaIndex, plotScaleIndex, plotStyleIndex, fileTypeIndex } = this.state;
 
     return (
-      <DialogWindow ref={this.dialogRef} title="Plot">
+      <DialogWindow ref={this.dialogRef} title={t('Plot')}>
         <div className="dialog">
           <div className="plotdialog-rows">
             <DialogRow
-              label="Page Size"
+              label={t('Page Size')}
               suffix={
                 <select
                   className="dialogrow-input dialogrow-input--select"
@@ -189,7 +190,7 @@ export default class PlotDialog extends Component {
               variant="form"
             />
             <DialogRow
-              label="Orientation"
+              label={t('Orientation')}
               suffix={
                 <select
                   className="dialogrow-input dialogrow-input--select"
@@ -202,7 +203,7 @@ export default class PlotDialog extends Component {
               variant="form"
             />
             <DialogRow
-              label="Plot Area"
+              label={t('Plot Area')}
               suffix={
                 <select
                   className="dialogrow-input dialogrow-input--select"
@@ -215,7 +216,7 @@ export default class PlotDialog extends Component {
               variant="form"
             />
             <DialogRow
-              label="Scale"
+              label={t('Scale')}
               suffix={
                 <select
                   className="dialogrow-input dialogrow-input--select"
@@ -228,7 +229,7 @@ export default class PlotDialog extends Component {
               variant="form"
             />
             <DialogRow
-              label="Style"
+              label={t('Style')}
               suffix={
                 <select
                   className="dialogrow-input dialogrow-input--select"
@@ -241,7 +242,7 @@ export default class PlotDialog extends Component {
               variant="form"
             />
             <DialogRow
-              label="File Type"
+              label={t('File Type')}
               suffix={
                 <select
                   className="dialogrow-input dialogrow-input--select"
@@ -255,8 +256,8 @@ export default class PlotDialog extends Component {
             />
           </div>
           <div className="dialog-buttons">
-            <button className="dialog-btn dialog-cancel-btn" onClick={this.close.bind(this)} type="button">Cancel</button>
-            <button className="dialog-btn dialog-action-btn dialog-action-btn--save" onClick={this.handleExport.bind(this)} type="button">Export</button>
+            <button className="dialog-btn dialog-cancel-btn" onClick={this.close.bind(this)} type="button">{t('Cancel')}</button>
+            <button className="dialog-btn dialog-action-btn dialog-action-btn--save" onClick={this.handleExport.bind(this)} type="button">{t('Export')}</button>
           </div>
         </div>
       </DialogWindow>

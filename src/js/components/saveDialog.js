@@ -2,6 +2,7 @@ import "../../css/Dialog.css";
 import "../../css/SaveDialog.css";
 import React, { Component } from "react";
 import DialogWindow from "./dialogWindow";
+import { t } from '../i18n';
 
 export default class SaveDialog extends Component {
   constructor(props) {
@@ -44,7 +45,7 @@ export default class SaveDialog extends Component {
 
   render() {
     return (
-      <DialogWindow className="dialogwindow--narrow" ref={this.dialogRef} title="Save File">
+      <DialogWindow className="dialogwindow--narrow" ref={this.dialogRef} title={t('Save File')}>
         <div className="dialog">
           <input
             className="save-dialog-input"
@@ -56,8 +57,8 @@ export default class SaveDialog extends Component {
             value={this.state.filename}
           />
           <div className="dialog-buttons">
-            <button className="dialog-btn dialog-cancel-btn" onClick={this.close.bind(this)} type="button">Cancel</button>
-            <button className="dialog-btn dialog-action-btn dialog-action-btn--save" onClick={this.handleSave.bind(this)} type="button">Save</button>
+            <button className="dialog-btn dialog-cancel-btn" onClick={this.close.bind(this)} type="button">{t('Cancel')}</button>
+            <button className="dialog-btn dialog-action-btn dialog-action-btn--save" onClick={this.handleSave.bind(this)} type="button">{t('Save')}</button>
           </div>
         </div>
       </DialogWindow>

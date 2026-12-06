@@ -1,11 +1,12 @@
 import "../../css/SideKick.css";
 import React, { Component } from "react";
 import DialogHeader from "./dialogHeader";
+import { t } from '../i18n';
 
 const DEFAULT_TABS = [
-  { id: 'properties', label: 'Properties' },
-  { id: 'layers', label: 'Layers' },
-  { id: 'settings', label: 'Settings' },
+  { id: 'properties', label: t('Properties') },
+  { id: 'layers', label: t('Layers') },
+  { id: 'settings', label: t('Settings') },
 ];
 
 export default class SideKick extends Component {
