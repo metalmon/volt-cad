@@ -3,6 +3,7 @@ import React, { Component } from 'react';
 // import core from npm package
 import {Core} from '@design-core/core';
 import { addRussianCommandAliases, applyRussianToCommandLine, t, translateCommandNames } from './i18n';
+import { connectToVolt } from './volt';
 
 // package and test core locally via npm link:
 // npm run link-core   — links local Design-Core into this project
@@ -67,6 +68,14 @@ export default class DesignWeb extends Component{
   }
 
   componentDidMount() {
+    /*
+     * Мост с Вольтом поднимается ПОСЛЕ монтирования: до него холста ещё нет,
+     * а инструменты агента рисуют именно на нём. Снаружи Вольта рукопожатие
+     * просто не состоится, и приложение останется обычной страницей — ради
+     * этого вызов и не ждёт ответа.
+     */
+    connectToVolt(this.core).catch(() => {});
+
     window.addEventListener('beforeunload', this.boundBeforeUnload);
     document.addEventListener('visibilitychange', this.boundVisibilityChange);
     this.systemStyleQuery?.addEventListener('change', this.boundSystemStyleChange);
