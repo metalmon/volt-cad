@@ -6,3 +6,6 @@ build/*
 .vscode/launch.json
 package-lock.json
 /src/js/Design-Core
+
+# Ключ и сертификат стенда: в репозиторий не попадают никогда.
+certs/

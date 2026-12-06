@@ -6,11 +6,20 @@
  * Отдельный процесс, а не nginx соседнего репозитория: мини-апп — свой
  * продукт, и его раздача не должна лежать в конфигурации чужого.
  *
- * ⚠ `frame-ancestors` — единственная настоящая граница. Кто вправе встроить
+ * ⚠⚠ ТОЛЬКО ПО HTTPS, и это не предосторожность, а требование хозяина.
+ * Замерено на живом стенде: по http Вольт отказывает кадру сам, своей же
+ * политикой — «Framing 'http://localhost:3600/' violates frame-src 'self'
+ * https: sandbox: http://sandbox.localhost». То есть http-мини-аппа не
+ * существует в принципе, сколько ни правь заголовки у себя. Ровно поэтому и
+ * панель документов живёт на https.
+ *
+ * ⚠ `frame-ancestors` — вторая граница, уже наша. Кто вправе встроить
  * приложение, решается ЗДЕСЬ: чужая страница с ним ничего не сделает, даже
  * зная адрес. Поэтому адрес хозяина задаётся переменной, а не зашит.
  */
 const PORT = Number(process.env.PORT ?? 3600)
+const CERT = process.env.TLS_CERT ?? new URL('./certs/fullchain.pem', import.meta.url).pathname.replace(/^\/(\w:)/, '$1')
+const KEY = process.env.TLS_KEY ?? new URL('./certs/privkey.pem', import.meta.url).pathname.replace(/^\/(\w:)/, '$1')
 
 /*
  * Кто вправе встроить приложение — ЧЕТЫРЕ источника, а не один.
@@ -41,8 +50,18 @@ if (!(await index.exists())) {
   process.exit(1)
 }
 
+const cert = Bun.file(CERT)
+const key = Bun.file(KEY)
+if (!(await cert.exists()) || !(await key.exists())) {
+  // Без TLS поднимать нечего: Вольт такой кадр не откроет, и получасовое
+  // «приложение не отвечает» было бы единственным следом.
+  console.error(`нет сертификата: ${CERT} и ${KEY}. На стенде берутся из панели документов.`)
+  process.exit(1)
+}
+
 Bun.serve({
   port: PORT,
+  tls: { cert, key },
   async fetch(request) {
     const url = new URL(request.url)
     // Путь из запроса не склеивается с корнем напрямую: «..» увело бы раздачу
@@ -56,4 +75,4 @@ Bun.serve({
   },
 })
 
-console.log(`«Чертёж» на http://localhost:${PORT}, встраивать разрешено: ${HOST_ORIGINS}`)
+console.log(`«Чертёж» на https://localhost:${PORT}, встраивать разрешено: ${HOST_ORIGINS}`)
