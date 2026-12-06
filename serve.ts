@@ -11,11 +11,26 @@
  * зная адрес. Поэтому адрес хозяина задаётся переменной, а не зашит.
  */
 const PORT = Number(process.env.PORT ?? 3600)
-const HOST_ORIGIN = process.env.VOLT_ORIGIN ?? 'http://localhost:3000'
+
+/*
+ * Кто вправе встроить приложение — ЧЕТЫРЕ источника, а не один.
+ *
+ * Замерено на живом стенде: с одним `http://localhost:3000` настольный Вольт
+ * получал «This content is blocked», а на экране — «никто не ответил на
+ * рукопожатие». Причина не в рукопожатии: у настольного клиента источник
+ * страницы свой (`tauri.localhost`), кадр до загрузки не доходит вовсе, и
+ * отвечать там попросту некому. Список повторяет тот, что у панели
+ * (`nginx.conf` соседнего репозитория), и порт 1420 в нём — это сборка
+ * разработчика.
+ */
+const HOST_ORIGINS = (
+  process.env.VOLT_ORIGINS ??
+  "'self' http://localhost:3000 http://localhost:1420 http://tauri.localhost https://tauri.localhost"
+).trim()
 const ROOT = new URL('./build/', import.meta.url).pathname.replace(/^\/(\w:)/, '$1')
 
 const headers = {
-  'content-security-policy': `frame-ancestors ${HOST_ORIGIN}`,
+  'content-security-policy': `frame-ancestors ${HOST_ORIGINS}`,
   'referrer-policy': 'no-referrer',
   'x-content-type-options': 'nosniff',
 }
@@ -41,4 +56,4 @@ Bun.serve({
   },
 })
 
-console.log(`«Чертёж» на http://localhost:${PORT}, встраивать разрешено ${HOST_ORIGIN}`)
+console.log(`«Чертёж» на http://localhost:${PORT}, встраивать разрешено: ${HOST_ORIGINS}`)
